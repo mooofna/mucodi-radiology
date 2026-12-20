@@ -6,53 +6,38 @@
 
   let { children } = $props();
 
-  const links = [
-    { href: resolve('/reading-room'), route: '/reading-room', label: 'Reading room' },
-    { href: resolve('/race'), route: '/race', label: 'CPU race' },
-    { href: resolve('/results'), route: '/results', label: 'Results' },
-    { href: resolve('/method'), route: '/method', label: 'Method' },
-    { href: resolve('/about'), route: '/about', label: 'About' }
-  ];
+  const THESIS_PDF =
+    'https://github.com/mooofna/mucodi-radiology/blob/main/docs/thesis/Heide_2026_Bachelor_Thesis.pdf';
 
-  const current = (route: string) => page.route.id === route;
-  // The reading room fills the window like a workstation; a footer would push the viewer down.
-  const workspace = $derived(page.route.id === '/reading-room');
+  const current = (route: string) =>
+    route === '/'
+      ? page.route.id === '/' || page.route.id === '/reading-room'
+      : page.route.id === route;
+
+  const workspace = $derived(page.route.id === '/' || page.route.id === '/reading-room');
 </script>
 
 <svelte:head>
   <title>MuCoDi Chest CT</title>
   <meta
     name="description"
-    content="Compact chest CT encoders, distilled from radiology foundation models, running in the browser on your own CPU. Research demo of a bachelor thesis on the parameter-performance trade-off of radiology foundation models."
+    content="Interactive browser demo of 14 distilled 3D chest CT encoders running locally on your CPU with stage feature-map inspection."
   />
 </svelte:head>
 
 <header class="bar">
-  <a class="brand" href={resolve('/')}>
-    <span class="name">MuCoDi Chest CT</span>
-    <span class="tag">Research demo</span>
-  </a>
-  <nav aria-label="Main">
-    {#each links as link (link.href)}
-      <a href={link.href} aria-current={current(link.route) ? 'page' : undefined}>{link.label}</a>
-    {/each}
-  </nav>
-  <div class="tools">
-    <a class="author" href="https://mooofna.github.io/">Maurice Heide</a>
-    <a
-      class="icon"
-      href="https://github.com/mooofna/mucodi-radiology"
-      aria-label="Source code on GitHub"
-    >
-      <svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"
-        ><path
-          fill="currentColor"
-          d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
-        /></svg
-      >
-    </a>
-    <ThemeToggle />
+  <div class="brand-group">
+    <a class="wordmark" href="https://mooofna.github.io/">Maurice Heide</a>
+    <span class="sep" aria-hidden="true">/</span>
+    <a class="project-name" href={resolve('/')}>MuCoDi Chest CT</a>
   </div>
+  <nav aria-label="Main">
+    <a href={resolve('/')} aria-current={current('/') ? 'page' : undefined}>Demo</a>
+    <a href={resolve('/race')} aria-current={current('/race') ? 'page' : undefined}>CPU race</a>
+    <a href={THESIS_PDF}>Thesis PDF</a>
+    <a href="https://github.com/mooofna/mucodi-radiology">Code</a>
+    <ThemeToggle />
+  </nav>
 </header>
 
 <main class:workspace>
@@ -62,14 +47,11 @@
 {#if !workspace}
   <footer class="foot">
     <div class="foot-inner">
-      <p>
-        Research demo for the bachelor thesis <i
-          >On the Parameter-Performance Trade-Off of Radiology Foundation Models</i
-        >, TU Dresden, 2026. Not a medical device and not for diagnosis or any clinical decision.
-      </p>
+      <p>Bachelor thesis, TU Dresden, 2026.</p>
       <p class="foot-links">
-        <a href={resolve('/about')}>About, licences and citation</a>
-        <a href="https://github.com/mooofna/mucodi-radiology">Source code</a>
+        <a href={THESIS_PDF}>Thesis PDF</a>
+        <a href="https://github.com/mooofna/mucodi-radiology">Code</a>
+        <a href="https://mooofna.github.io/">Maurice Heide</a>
       </p>
     </div>
   </footer>
@@ -82,73 +64,87 @@
     z-index: 30;
     display: flex;
     align-items: center;
-    gap: var(--space-4);
-    height: var(--bar-height);
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: var(--bar-height);
     padding: 0 var(--gutter);
-    background: var(--bar);
-    color: var(--bar-ink);
+    background: var(--bg);
+    color: var(--fg);
+    border-bottom: 1px solid var(--rule);
   }
 
-  .brand {
+  .brand-group {
     display: flex;
     align-items: baseline;
-    gap: 0.6rem;
-    color: inherit;
+    gap: 0.65rem;
+    min-width: 0;
+  }
+
+  .wordmark {
+    font-family: var(--font-sans);
+    font-size: 0.84375rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
     text-decoration: none;
     white-space: nowrap;
+    transition: color 160ms ease;
   }
 
-  .name {
-    font-weight: 600;
+  .wordmark:hover {
+    color: var(--fg);
   }
 
-  .tag {
-    font-size: var(--text-xs);
-    color: var(--bar-muted);
+  .sep {
+    color: var(--rule-strong);
+    font-size: var(--text-sm);
+    user-select: none;
+  }
+
+  .project-name {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--fg);
+    text-decoration: none;
+    white-space: nowrap;
+    letter-spacing: -0.01em;
+  }
+
+  .project-name:hover {
+    color: var(--accent);
   }
 
   nav {
     display: flex;
-    gap: var(--space-3);
-  }
-
-  nav a,
-  .author {
-    color: var(--bar-muted);
-    text-decoration: none;
-    font-size: var(--text-sm);
-    white-space: nowrap;
+    align-items: center;
+    gap: clamp(0.9rem, 0.55rem + 1.1vw, 1.6rem);
   }
 
   nav a {
-    padding: 0.75rem 0 0.65rem;
-    border-bottom: 2px solid transparent;
+    color: var(--fg-secondary);
+    text-decoration: none;
+    font-size: var(--text-sm);
+    white-space: nowrap;
+    padding: 0.25rem 0;
+    transition: color 160ms ease;
   }
 
-  nav a:hover,
-  .author:hover,
-  .icon:hover {
-    color: var(--bar-ink);
+  nav a:hover {
+    color: var(--fg);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
   }
 
   nav a[aria-current='page'] {
-    color: var(--bar-ink);
-    border-bottom-color: var(--viewer-accent);
-  }
-
-  .tools {
-    margin-left: auto;
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-  }
-
-  .icon {
-    display: inline-grid;
-    place-items: center;
-    width: 32px;
-    height: 32px;
-    color: var(--bar-muted);
+    color: var(--fg);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    text-decoration-color: var(--accent);
   }
 
   main.workspace {
@@ -174,7 +170,6 @@
 
   .foot-inner p {
     margin: 0;
-    max-width: 44rem;
   }
 
   .foot-links {
@@ -182,30 +177,25 @@
     gap: var(--space-2);
   }
 
-  /* Narrow windows: brand and tools on the first row, the five pages on the second. */
-  @media (max-width: 900px) {
+  .foot-links a {
+    color: var(--muted);
+  }
+
+  .foot-links a:hover {
+    color: var(--accent);
+  }
+
+  @media (max-width: 760px) {
     .bar {
       flex-wrap: wrap;
-      height: auto;
-      column-gap: var(--space-2);
-      padding-top: 0.4rem;
+      padding-block: 0.5rem;
+      gap: 0.35rem 1rem;
     }
 
     nav {
-      order: 3;
       width: 100%;
-      gap: 1rem;
       overflow-x: auto;
       scrollbar-width: none;
-    }
-
-    nav a {
-      padding: 0.45rem 0 0.4rem;
-    }
-
-    .tag,
-    .author {
-      display: none;
     }
 
     main.workspace {

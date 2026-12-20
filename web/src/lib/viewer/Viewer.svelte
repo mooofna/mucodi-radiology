@@ -77,10 +77,26 @@
       layer.name.endsWith('.nii') || layer.name.endsWith('.nii.gz')
         ? layer.name
         : `${layer.name}.nii`;
+    let buffer = layer.buffer;
+    if (!buffer && layer.url) {
+      let lastErr: unknown;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          const res = await fetch(layer.url);
+          if (!res.ok) throw new Error(`could not load ${name} (${res.status})`);
+          buffer = await res.arrayBuffer();
+          break;
+        } catch (err) {
+          lastErr = err;
+          if (attempt === 0) await new Promise((r) => setTimeout(r, 350));
+        }
+      }
+      if (!buffer) throw lastErr instanceof Error ? lastErr : new Error(String(lastErr));
+    }
     const image = await NVImage.loadFromUrl({
       url: layer.url ?? name,
       name,
-      buffer: layer.buffer,
+      buffer,
       colormap: layer.colormap ?? 'gray',
       opacity: layer.opacity ?? 1
     });

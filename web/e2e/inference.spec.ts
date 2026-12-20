@@ -42,9 +42,7 @@ test('the full native pipeline in the browser also matches the golden', async ({
   expect(cosine).toBeGreaterThanOrEqual(0.9999);
 });
 
-test('the overview button opens the reading room and encodes', async ({ page }) => {
-  await page.goto('/');
-  await page.getByRole('link', { name: 'Encode a scan on this computer' }).click();
-  await expect(page).toHaveURL(/reading-room\?encode=1/);
+test('opening the home demo with encode=1 encodes automatically', async ({ page }) => {
+  await page.goto('/?encode=1');
   expect(await cosineShown(page)).toBeGreaterThanOrEqual(0.9999);
 });

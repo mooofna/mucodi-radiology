@@ -6,11 +6,18 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="%sveltekit.assets%/favicon.svg" type="image/svg+xml" />
     <script>
-      // Apply the stored theme before first paint to avoid a flash.
+      // Apply the stored theme before first paint (same key as mooofna.github.io).
       try {
         const t = localStorage.getItem('theme');
         if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
       } catch {}
+      // Inherit shared design tokens and fonts live from mooofna.github.io when deployed.
+      if (location.hostname === 'mooofna.github.io') {
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = '/theme.css';
+        document.head.appendChild(link);
+      }
       // Cross-origin isolation (needed only for multi-threaded WASM) is switched on lazily:
       // the service worker registers only after a visitor has asked for all CPU cores once.
       window.coi = {
