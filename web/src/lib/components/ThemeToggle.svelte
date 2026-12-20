@@ -68,6 +68,7 @@
     transition:
       color 150ms ease,
       background-color 150ms ease;
+    view-transition-name: site-theme-toggle;
   }
 
   .toggle:hover {

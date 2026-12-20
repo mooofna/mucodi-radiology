@@ -61,13 +61,13 @@
   .bar {
     position: sticky;
     top: 0;
-    z-index: 30;
+    z-index: 50;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    min-height: var(--bar-height);
-    padding: 0 var(--gutter);
+    min-height: var(--header-height, 54px);
+    padding: 0 var(--header-gutter, clamp(1rem, 2.5vw, 1.75rem));
     background: var(--bg);
     color: var(--fg);
     border-bottom: 1px solid var(--rule);
@@ -90,6 +90,7 @@
     text-decoration: none;
     white-space: nowrap;
     transition: color 160ms ease;
+    view-transition-name: site-wordmark;
   }
 
   .wordmark:hover {
@@ -97,14 +98,14 @@
   }
 
   .sep {
-    color: var(--rule-strong);
-    font-size: var(--text-sm);
+    color: var(--rule-hover);
+    font-size: var(--header-link-size, 0.90625rem);
     user-select: none;
   }
 
   .project-name {
     font-family: var(--font-serif);
-    font-size: 1.05rem;
+    font-size: 1.06rem;
     font-weight: 500;
     color: var(--fg);
     text-decoration: none;
@@ -119,13 +120,16 @@
   nav {
     display: flex;
     align-items: center;
-    gap: clamp(0.9rem, 0.55rem + 1.1vw, 1.6rem);
+    gap: var(--header-nav-gap, clamp(0.9rem, 0.55rem + 1.2vw, 1.65rem));
   }
 
   nav a {
+    font-family: var(--font-sans);
     color: var(--fg-secondary);
     text-decoration: none;
-    font-size: var(--text-sm);
+    font-size: var(--header-link-size, 0.90625rem);
+    font-weight: 400;
+    letter-spacing: -0.01em;
     white-space: nowrap;
     padding: 0.25rem 0;
     transition: color 160ms ease;
