@@ -28,7 +28,7 @@
       'Helvetica Neue', Arial, sans-serif;
     --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
-    --header-height: 54px;
+    --header-height: 55px;
     --bg: light-dark(#ffffff, #0e0e0e);
     --surface: light-dark(#f5f5f3, #171716);
     --fg: light-dark(#282828, #eaeae6);
@@ -53,7 +53,7 @@
   --leading: 1.58;
 
   --page: 78rem;
-  --bar-height: var(--header-height, 54px);
+  --bar-height: var(--header-height, 55px);
   --gutter: clamp(1.1rem, 2.6vw, 2rem);
   --measure: 40rem;
   --space-1: 0.5rem;
@@ -436,4 +436,187 @@ details.more > summary:hover {
 
 input[type='range'] {
   accent-color: var(--accent);
+}
+
+/* Shared site header fallback (overridden live by mooofna.github.io/theme.css in production) */
+header.mh-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  height: 55px;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  background: var(--bg);
+  color: var(--fg);
+  border-bottom: 1px solid var(--rule);
+  view-transition-name: site-header;
+}
+
+header.mh-header .mh-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  height: 54px;
+  padding: 0 clamp(16px, 2.5vw, 28px);
+  box-sizing: border-box;
+}
+
+header.mh-header .mh-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 30px;
+  min-width: 0;
+}
+
+header.mh-header a.mh-wordmark {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 1.35px;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 160ms ease;
+  view-transition-name: site-wordmark;
+}
+
+header.mh-header a.mh-wordmark:hover {
+  color: var(--fg);
+  text-decoration: none;
+}
+
+header.mh-header .mh-sep {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--rule-hover);
+  user-select: none;
+}
+
+header.mh-header a.mh-project {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  margin: 0;
+  padding: 1px 0 0;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.17px;
+  color: var(--fg);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 160ms ease;
+}
+
+header.mh-header a.mh-project:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+header.mh-header nav.mh-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 0.8vw + 10px, 24px);
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+header.mh-header nav.mh-nav a {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.14px;
+  color: var(--fg-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 160ms ease;
+}
+
+header.mh-header nav.mh-nav a:hover {
+  color: var(--fg);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+header.mh-header nav.mh-nav a[aria-current='page'],
+header.mh-header nav.mh-nav a[aria-current='true'] {
+  color: var(--fg);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--accent);
+}
+
+header.mh-header button.mh-theme {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease;
+  view-transition-name: site-theme-toggle;
+}
+
+header.mh-header button.mh-theme:hover {
+  color: var(--fg);
+  background: var(--hover-bg);
+  border-color: transparent;
+}
+
+@media (max-width: 820px) {
+  header.mh-header.has-project {
+    height: auto;
+    min-height: 55px;
+  }
+
+  header.mh-header.has-project .mh-bar {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 54px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    row-gap: 4px;
+  }
+
+  header.mh-header.has-project nav.mh-nav {
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
 }
