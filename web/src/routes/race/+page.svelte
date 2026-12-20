@@ -590,8 +590,9 @@
   }
 
   .clock {
-    font-size: clamp(3rem, 2rem + 4vw, 5.5rem);
-    font-weight: 500;
+    font-family: var(--font-serif);
+    font-size: clamp(3rem, 2rem + 4vw, 5.2rem);
+    font-weight: 400;
     line-height: 1;
     margin: var(--space-3) 0 var(--space-2);
     letter-spacing: -0.03em;
@@ -602,7 +603,9 @@
   }
 
   .unit {
-    font-size: 0.4em;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.42em;
     font-weight: 400;
     color: var(--muted);
   }

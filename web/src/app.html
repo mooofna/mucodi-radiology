@@ -11,12 +11,21 @@
         const t = localStorage.getItem('theme');
         if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
       } catch {}
-      // Inherit shared design tokens and fonts live from mooofna.github.io when deployed.
+      // Inherit shared design tokens, fonts and favicons live from mooofna.github.io when deployed.
       if (location.hostname === 'mooofna.github.io') {
         const link = document.createElement('link');
         link.rel = 'stylesheet';
         link.href = '/theme.css';
         document.head.appendChild(link);
+        const ico = document.createElement('link');
+        ico.rel = 'icon';
+        ico.href = '/favicon.ico';
+        ico.sizes = '32x32';
+        document.head.appendChild(ico);
+        const touch = document.createElement('link');
+        touch.rel = 'apple-touch-icon';
+        touch.href = '/apple-touch-icon.png';
+        document.head.appendChild(touch);
       }
       // Cross-origin isolation (needed only for multi-threaded WASM) is switched on lazily:
       // the service worker registers only after a visitor has asked for all CPU cores once.

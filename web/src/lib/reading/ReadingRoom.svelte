@@ -616,7 +616,7 @@
   <aside class="scans" aria-label="Scans">
     <div class="rail-intro">
       <h1>MuCoDi Chest CT</h1>
-      <p class="hint">14 distilled 3D encoders running locally on your CPU.</p>
+      <p class="rail-lede">Fourteen distilled 3D encoders, running locally on your CPU.</p>
     </div>
 
     <h2 class="label">Scans</h2>
@@ -656,9 +656,10 @@
           <input type="file" accept=".nii,.gz,.dcm,application/dicom" multiple onchange={onPick} />
           <span>Choose a file</span>
         </label>
+        <span class="pick-sep" aria-hidden="true">/</span>
         <label class="pick">
           <input type="file" webkitdirectory onchange={onPick} />
-          <span>Choose a DICOM folder</span>
+          <span>DICOM folder</span>
         </label>
       </div>
     </div>
@@ -762,9 +763,9 @@
       />
     </div>
     <div class="status">
-      <span>{sourceLabel}</span>
-      {#if showModelInput}<span>Model input, 128 × 256 × 256</span>{/if}
-      <span class="status-right"
+      <span class="status-title">{sourceLabel}</span>
+      {#if showModelInput}<span class="mono">Model input, 128 × 256 × 256</span>{/if}
+      <span class="status-right mono"
         >{layout === 'render'
           ? `3D, ${PRESETS[presetIndex]!.label.toLowerCase()}`
           : `${win.label} window, W ${win.width}, L ${signed(win.center)}`}</span
@@ -990,9 +991,12 @@
 <style>
   .room {
     display: grid;
-    grid-template-columns: 16rem minmax(0, 1fr) 21.5rem;
+    grid-template-columns: 15.25rem minmax(0, 1fr) 20.5rem;
+    gap: clamp(1.25rem, 2vw, 2rem);
+    padding: 1.05rem var(--gutter) 1.25rem;
     height: 100%;
     min-height: 560px;
+    background: var(--bg);
   }
 
   aside,
@@ -1007,8 +1011,7 @@
   }
 
   .scans {
-    border-right: 1px solid var(--rule);
-    padding: 1.15rem 1.15rem 1.5rem;
+    padding: 0.15rem 0.25rem 1.25rem 0;
   }
 
   .rail-intro {
@@ -1019,20 +1022,23 @@
 
   .rail-intro h1 {
     font-family: var(--font-serif);
-    font-size: 1.25rem;
+    font-size: 1.45rem;
     font-weight: 500;
-    line-height: 1.2;
-    margin: 0 0 0.3rem;
+    line-height: 1.16;
+    margin: 0 0 0.35rem;
   }
 
-  .rail-intro .hint {
+  .rail-lede {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.94rem;
+    line-height: 1.45;
+    color: var(--fg-secondary);
     margin: 0;
-    font-size: var(--text-xs);
   }
 
   .panel {
-    border-left: 1px solid var(--rule);
-    padding: 0.25rem 1.25rem 1.75rem;
+    padding: 0 0 1.5rem 0.15rem;
   }
 
   .label {
@@ -1041,46 +1047,60 @@
 
   ul {
     list-style: none;
-    margin: 0 0 var(--space-3);
+    margin: 0 0 1.25rem;
     padding: 0;
-    display: grid;
-    gap: 0.35rem;
+    border-top: 1px solid var(--rule);
   }
 
   .case {
     display: grid;
     width: 100%;
     text-align: left;
-    border: 1px solid transparent;
-    border-radius: 5px;
-    padding: 0.55rem 0.7rem;
-    gap: 0.08rem;
+    border: 0;
+    border-bottom: 1px solid var(--rule);
+    border-left: 2px solid transparent;
+    border-radius: 0;
+    padding: 0.62rem 0.4rem 0.62rem 0.7rem;
+    gap: 0.1rem;
+    background: transparent;
   }
 
   .case:hover {
     background: var(--hover-bg);
-    border-color: var(--rule);
+    border-bottom-color: var(--rule);
+    border-left-color: var(--rule-hover);
   }
 
   .case[aria-current='true'] {
-    background: var(--surface);
-    border-color: var(--rule-hover);
-    box-shadow: inset 3px 0 0 var(--accent);
+    background: transparent;
+    border-left-color: var(--accent);
   }
 
-  .ctitle {
-    font-weight: 500;
+  .case[aria-current='true'] .ctitle {
     color: var(--fg);
   }
 
+  .ctitle {
+    font-family: var(--font-serif);
+    font-size: 0.98rem;
+    font-weight: 500;
+    color: var(--fg-secondary);
+    line-height: 1.25;
+  }
+
   .cdesc {
+    font-family: var(--font-serif);
+    font-style: italic;
     color: var(--muted);
-    font-size: var(--text-xs);
+    font-size: 0.85rem;
+    line-height: 1.35;
   }
 
   .cmeta {
-    font-size: 0.72rem;
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
     color: var(--muted);
+    margin-top: 0.1rem;
   }
 
   .facts .id {
@@ -1090,25 +1110,32 @@
   }
 
   .own {
-    padding-top: 0.9rem;
-    border-top: 1px solid var(--rule);
-    margin-bottom: var(--space-2);
+    padding-top: 0.25rem;
+    margin-bottom: 1rem;
   }
 
   .own.drop {
-    outline: 2px dashed var(--accent);
+    outline: 1px dashed var(--accent);
     outline-offset: 6px;
-    border-radius: 4px;
+    border-radius: 2px;
   }
 
   .own .hint {
-    margin: 0 0 0.65rem;
+    margin: 0 0 0.55rem;
     font-size: var(--text-xs);
   }
 
   .picks {
-    display: grid;
-    gap: 0.4rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.45rem;
+  }
+
+  .pick-sep {
+    color: var(--rule-strong);
+    font-size: var(--text-xs);
+    user-select: none;
   }
 
   .pick input {
@@ -1119,24 +1146,22 @@
   }
 
   .pick span {
-    display: block;
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    padding: 0.4rem 0.75rem;
+    display: inline-block;
     cursor: pointer;
-    text-align: center;
     font-size: var(--text-xs);
-    color: var(--fg-secondary);
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.24em;
+    text-decoration-color: color-mix(in srgb, var(--accent) 42%, transparent);
     transition:
-      background-color 140ms ease,
-      border-color 140ms ease,
-      color 140ms ease;
+      color 140ms ease,
+      text-decoration-color 140ms ease;
   }
 
   .pick span:hover {
-    background: var(--surface);
-    border-color: var(--rule-hover);
     color: var(--fg);
+    text-decoration-color: var(--fg);
   }
 
   .pick input:focus-visible + span {
@@ -1146,7 +1171,7 @@
 
   .scan-details {
     border-top: 1px solid var(--rule);
-    padding-top: 0.4rem;
+    padding-top: 0.45rem;
   }
 
   .facts {
@@ -1195,6 +1220,9 @@
     grid-template-rows: auto minmax(0, 1fr) auto;
     background: var(--viewer-bg);
     color: var(--viewer-ink);
+    border: 1px solid var(--rule-hover);
+    border-radius: 2px;
+    overflow: hidden;
     view-transition-name: demo-mucodi-radiology;
   }
 
@@ -1202,34 +1230,36 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 0.4rem var(--space-2);
-    padding: 0.5rem 0.75rem;
+    gap: 0.35rem var(--space-2);
+    padding: 0.45rem 0.85rem;
     border-bottom: 1px solid var(--viewer-rule);
   }
 
   .vseg {
     display: inline-flex;
     flex-wrap: wrap;
-    gap: 0.15rem;
+    gap: 0.7rem;
   }
 
   .vseg button {
     border: 0;
-    border-radius: 3px;
+    border-bottom: 1.5px solid transparent;
+    border-radius: 0;
     color: var(--viewer-dim);
     font-size: var(--text-xs);
-    padding: 0.3rem 0.6rem;
+    padding: 0.25rem 0;
+    background: transparent;
   }
 
   .vseg button:hover {
-    background: rgba(255, 255, 255, 0.06);
+    background: transparent;
     color: var(--viewer-ink);
   }
 
   .vseg button[aria-pressed='true'] {
-    background: rgba(255, 255, 255, 0.09);
+    background: transparent;
     color: var(--viewer-ink);
-    box-shadow: inset 0 -2px 0 var(--viewer-accent);
+    border-bottom-color: var(--viewer-accent);
   }
 
   .canvas {
@@ -1240,16 +1270,24 @@
   .status {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.3rem 1.5rem;
-    padding: 0.4rem 0.85rem;
+    align-items: baseline;
+    gap: 0.3rem 1.4rem;
+    padding: 0.45rem 0.85rem;
     border-top: 1px solid var(--viewer-rule);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.76rem;
     color: var(--viewer-dim);
+  }
+
+  .status-title {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.86rem;
+    color: var(--viewer-ink);
   }
 
   .status-right {
     margin-left: auto;
+    font-size: 0.7rem;
   }
 
   .tabs {
@@ -1257,7 +1295,7 @@
     top: 0;
     background: var(--bg);
     z-index: 2;
-    margin-bottom: var(--space-2);
+    margin-bottom: 1.15rem;
   }
 
   .tabpanel {
@@ -1279,18 +1317,14 @@
     width: 100%;
   }
 
-  .seg button {
-    flex: 1;
-  }
-
   button.block {
     width: 100%;
-    padding: 0.58rem 0.9rem;
+    padding: 0.56rem 0.9rem;
   }
 
   .result {
     border-top: 1px solid var(--rule);
-    padding-top: var(--space-2);
+    padding-top: 1.05rem;
   }
 
   .result p {
@@ -1300,28 +1334,32 @@
   .big {
     font-family: var(--font-serif);
     font-size: var(--text-clock);
-    font-weight: 500;
+    font-weight: 400;
     line-height: 1;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     margin: 0 0 0.35rem;
   }
 
   .unit {
-    font-family: var(--font-sans);
-    font-size: 0.38em;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.44em;
     font-weight: 400;
     color: var(--muted);
   }
 
   .cap {
-    color: var(--muted);
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--fg-secondary);
+    font-size: 0.94rem;
   }
 
   .compare {
     display: grid;
     grid-template-columns: 1fr auto;
-    margin: 0.65rem 0;
-    border-top: 1px solid var(--rule);
+    margin: 0.7rem 0;
+    border-top: 1px solid var(--rule-hover);
   }
 
   .compare dt,
@@ -1336,10 +1374,11 @@
   }
 
   h3 {
-    font-size: var(--text-xs);
+    font-family: var(--font-serif);
+    font-size: 0.9rem;
     font-weight: 500;
-    color: var(--muted);
-    margin: 0.65rem 0 0.3rem;
+    color: var(--fg-secondary);
+    margin: 0.7rem 0 0.3rem;
   }
 
   input[type='range'] {
@@ -1350,22 +1389,20 @@
     .room {
       grid-template-columns: minmax(0, 1fr);
       height: auto;
+      padding: 0.85rem var(--gutter) 1.5rem;
     }
 
     .viewer-col {
       order: -1;
-      height: 70dvh;
+      height: 68dvh;
     }
 
     .scans,
     .panel {
       border: 0;
       border-top: 1px solid var(--rule);
+      padding: 1rem 0 0;
       overflow: visible;
-    }
-
-    .panel {
-      padding-top: var(--space-1);
     }
   }
 </style>
