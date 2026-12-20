@@ -9,8 +9,8 @@ embeddings drawn from a full-corpus feature bank, so a lightweight 3D-EfficientN
 student inherits the teachers' representations at a fraction of the parameters.
 
 This is the code for the bachelor thesis *On the Parameter-Performance Trade-Off of
-Radiology Foundation Models* (TU Dresden), written at Harvard Medical School and
-Massachusetts General Hospital. It is a fork of the pathology companion framework.
+Radiology Foundation Models* (TU Dresden), written at Harvard University (Massachusetts
+General Hospital). It is a fork of the pathology companion framework.
 
 **[Read the thesis (PDF)](docs/thesis/Heide_2026_Bachelor_Thesis.pdf)**, graded 1.0.
 
